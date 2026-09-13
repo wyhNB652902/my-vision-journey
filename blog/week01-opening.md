@@ -87,4 +87,4 @@
 这个博客会记录每一周的进展。如果你也在 solo 升级的路上，欢迎留言交流。
 
 - 计划详情：[Solo 升级计划逐周执行表](https://github.com/wyhNB652902/my-vision-journey)
-- W1 周报：[W1 启动周复盘](week01-report.md)
+- W1 周报：[W1 启动周复盘](https://github.com/wyhNB652902/my-vision-journey/blob/main/blog/week01-report.md)
