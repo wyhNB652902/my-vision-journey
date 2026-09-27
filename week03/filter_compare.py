@@ -14,12 +14,18 @@ import cv2
 import numpy as np
 import os
 
-OUT = "output"
+# ---- 路径：基于脚本自身位置定位，从任何目录运行都不会丢图 ----
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "output")
 os.makedirs(OUT, exist_ok=True)
 
-SRC = "../week01/hello.png"   # 换成你想用的图（尽量用有细节/边缘的图效果好）
-if not os.path.exists(SRC):
-    SRC = input("输入图片路径: ")
+_default = os.path.join(HERE, "sample_mesh.png")          # 首选：塑料网格工业图（纹理丰富）
+_fallback = os.path.join(HERE, "..", "week01", "hello.png") # 备选：W1 生成图
+
+SRC = _default if os.path.exists(_default) else (
+    _fallback if os.path.exists(_fallback) else input("输入图片路径: ")
+)
+print("输入图:", SRC)
 
 
 def add_gaussian_noise(img, sigma=25):
